@@ -1039,6 +1039,7 @@ function setSmorfia(numero){
 	//alert(storage.get('tipoSmorfia'));
 	if (storage.get('tipoSmorfia')!="0"){		
 		
+		var frase="";
 		testoNumero=numero;
 		switch (storage.get('tipoSmorfia')){
 			case "N":

@@ -45,22 +45,18 @@ var Tombolaaa = {
     },
 
     extractNext: function(){
+        // Estrazione tombola: un numero da 1 a 90 tra quelli non ancora usciti
         var totalUncalled = this.uncalled.length
-        
         if(totalUncalled<1) return 0
-       
-        
-        if(totalUncalled>1)
-            randomIndex = this.randomNumber(0,totalUncalled-1)
-        
+
+        var randomIndex = this.randomNumber(0,totalUncalled-1)
         var randomNumber = this.uncalled[randomIndex]
-        
+
         this.showNumber(randomNumber,true);
-        
-        return randomIndex
-        
+
+        return randomNumber
     },
-    
+
     hidBigNumber: function(){
     		//alert(this.numberZoom.html());
     	//numero=$('estratto')

@@ -209,6 +209,21 @@ function showSmorfiaNumber(e,fast){
 	
 }	
 	
+// Pulsante "Estrai": estrae il prossimo numero della tombola (1-90, senza ripetizioni)
+function estraiNumero(){
+	if (tombolaaa.uncalled.length<1){
+		alert('Tutti i 90 numeri sono stati estratti!');
+		return;
+	}
+	clearTimeout(sSmorfiaTimeout);
+	clearTimeout(hSmorfiaTimeout);
+	sSmorfiaTimeout=null;
+	hSmorfiaTimeout=null;
+	var numero = tombolaaa.extractNext();
+	showSmorfiaNumber(numero);
+	$('#btnEstrai').blur();
+}
+
 function phpRandom($min,$max){
    return mt_rand( $min , $max );
 }
@@ -231,7 +246,15 @@ function mt_rand (min, max) {
     min = parseInt(min, 10);
     max = parseInt(max, 10);
   }
-  return Math.floor(Math.random() * (max - min + 1)) + min;
+  var range = max - min + 1;
+  if (window.crypto && window.crypto.getRandomValues) {
+    // generatore crittografico, senza bias di modulo
+    var buf = new Uint32Array(1);
+    var limit = Math.floor(4294967296 / range) * range;
+    do { window.crypto.getRandomValues(buf); } while (buf[0] >= limit);
+    return min + (buf[0] % range);
+  }
+  return Math.floor(Math.random() * range) + min;
 }	
 
 function changeCSS(cssLinkID, cssFile) {

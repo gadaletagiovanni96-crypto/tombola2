@@ -126,7 +126,7 @@ var Tombolaaa = {
 	      
 	      this.numberZoom.animate({opacity: '1'}, 2000);
 	      
-	      var times = storage.get('tempoNuovoNum');
+	      var times = Number(leggiValore('tempoNuovoNum', 2));
 	      
 	      switch (animType){
 	      	case 1: //tremolio

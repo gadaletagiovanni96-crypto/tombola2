@@ -1,0 +1,14 @@
+###Istruzioni per l'esecuzione del programma###
+
+Apri solo il file 'tombola'
+
+
+###Istruzioni per l'uso del programma###
+
+Nel menù alla voce 'configurazione' puoi modificare alcuni aspetti grafici e tecnici della schermata principale.
+Consiglio: modifica solo aspetti grafici lasciando invariati quelli tecnici 
+
+------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+Se non capisci niente di quello che devi fare, non fare danni e scrivi a Francesca :)

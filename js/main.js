@@ -188,19 +188,30 @@ function showNumber(e){
 	
 	
 	
+// valore salvato in configurazione, oppure il default se non ancora configurato
+function leggiValore(chiave, predefinito){
+	var v = storage.get(chiave);
+	return (v === null || typeof(v) === "undefined" || v === "") ? predefinito : v;
+}
+
 function showSmorfiaNumber(e,fast){
+	var tempoNuovoNum = Number(leggiValore('tempoNuovoNum', 2));
+	var tempoSmorfia = Number(leggiValore('tempoSmorfia', 2));
 	if (!fast) {
-		var timesNN = storage.get('tempoNuovoNum') * 5000;
-		var timesSM = storage.get('tempoSmorfia') * 1000;
+		var timesNN = tempoNuovoNum * 5000;
+		var timesSM = tempoSmorfia * 1000;
 	}	else{
-		var timesNN = storage.get('tempoNuovoNum') * 0;
-		var timesSM = storage.get('tempoSmorfia') * 1000;
+		var timesNN = 0;
+		var timesSM = tempoSmorfia * 1000;
 		sSmorfiaTimeout=null;
 		hSmorfiaTimeout=null;
 	}
+		// smorfia disattivata finché non viene scelta nella configurazione
+		if (leggiValore('tipoSmorfia', "0")=="0") return;
+
 		setSmorfia(e);
 		
-		if (storage.get('tipoSmorfia')!="0"){	
+		{	
 			if (sSmorfiaTimeout==null && hSmorfiaTimeout==null){
 				sSmorfiaTimeout=setTimeout(function(){$('#myModalSmorfia').modal('show');},timesNN);
 				hSmorfiaTimeout=setTimeout(function(){$("#myModalSmorfia").modal('hide');}, timesNN+timesSM);

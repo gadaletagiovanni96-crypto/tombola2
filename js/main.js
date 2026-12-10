@@ -235,6 +235,30 @@ function estraiNumero(){
 	$('#btnEstrai').blur();
 }
 
+// Pulsante schermo intero: attiva/disattiva la modalità a tutto schermo
+function toggleSchermoIntero(){
+	var doc = document;
+	var el = doc.documentElement;
+	var attivo = doc.fullscreenElement || doc.webkitFullscreenElement || doc.msFullscreenElement;
+	if (!attivo){
+		if (el.requestFullscreen) el.requestFullscreen();
+		else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+		else if (el.msRequestFullscreen) el.msRequestFullscreen();
+	} else {
+		if (doc.exitFullscreen) doc.exitFullscreen();
+		else if (doc.webkitExitFullscreen) doc.webkitExitFullscreen();
+		else if (doc.msExitFullscreen) doc.msExitFullscreen();
+	}
+	$('#btnSchermoIntero').blur();
+}
+
+function aggiornaIconaSchermoIntero(){
+	var attivo = document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement;
+	$('#btnSchermoIntero').attr('title', attivo ? 'Esci da schermo intero' : 'Schermo intero')
+		.find('.glyphicon').toggleClass('glyphicon-fullscreen', !attivo).toggleClass('glyphicon-resize-small', !!attivo);
+}
+$(document).on('fullscreenchange webkitfullscreenchange MSFullscreenChange', aggiornaIconaSchermoIntero);
+
 function phpRandom($min,$max){
    return mt_rand( $min , $max );
 }
